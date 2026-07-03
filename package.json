@@ -1,0 +1,42 @@
+{
+  "name": "mutual-funds-rag-chatbot",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "api:dev": "uvicorn backend.api.app:app --reload",
+    "chroma:run": "chroma run --path ./data/chroma",
+    "ingest:sources": "python3 scripts/ingest_sources.py",
+    "index:documents": "python3 scripts/index_documents.py",
+    "metadata:build": "python3 scripts/build_metadata_db.py",
+    "eval:chat": "python3 scripts/eval_chat.py --suite safety",
+    "lint": "eslint .",
+    "format": "prettier --check .",
+    "format:write": "prettier --write .",
+    "test": "python3 -m pytest",
+    "test:node": "node --test"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.2.0",
+    "cheerio": "^1.2.0",
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.2.0",
+    "@eslint/js": "^9.17.0",
+    "eslint": "^9.17.0",
+    "eslint-config-next": "^15.0.0",
+    "prettier": "^3.4.2"
+  },
+  "overrides": {
+    "postcss": "^8.5.10"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

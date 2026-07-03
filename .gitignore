@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+coverage/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.env
+.env.*
+.env copy*
+!.env.example
+*.log
+.DS_Store
+data/parsed/*.json
+data/chroma/*
+!data/chroma/.gitkeep

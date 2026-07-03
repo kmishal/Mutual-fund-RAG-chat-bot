@@ -1,0 +1,130 @@
+[
+  {
+    "id": "canara-robeco-large-mid-cap-fund",
+    "name": "Canara Robeco Large and Mid Cap Fund",
+    "aliases": [
+      "Canara Robeco Large and Mid Cap",
+      "Canara Robeco Large Mid Cap",
+      "Canara Robeco Direct Growth"
+    ],
+    "sourceType": "groww",
+    "sourceUrl": "https://groww.in/mutual-funds/canara-robeco-large-and-mid-cap-fund-direct-growth",
+    "status": "active"
+  },
+  {
+    "id": "dsp-multicap-fund",
+    "name": "DSP Multicap Fund",
+    "aliases": [
+      "DSP Multicap",
+      "DSP Multicap Direct Growth",
+      "DSP Multi Cap Fund"
+    ],
+    "sourceType": "groww",
+    "sourceUrl": "https://groww.in/mutual-funds/dsp-multicap-fund-direct-growth",
+    "status": "active"
+  },
+  {
+    "id": "edelweiss-small-cap-fund",
+    "name": "Edelweiss Small Cap Fund",
+    "aliases": ["Edelweiss Small Cap", "Edelweiss Small Cap Direct Growth"],
+    "sourceType": "groww",
+    "sourceUrl": "https://groww.in/mutual-funds/edelweiss-small-cap-fund-direct-growth",
+    "status": "active"
+  },
+  {
+    "id": "hdfc-ultra-short-term-fund",
+    "name": "HDFC Ultra Short Term Fund",
+    "aliases": [
+      "HDFC Ultra Short Term",
+      "HDFC Ultra Short Duration Fund",
+      "HDFC Ultra Short Term Direct Growth"
+    ],
+    "sourceType": "groww",
+    "sourceUrl": "https://groww.in/mutual-funds/hdfc-ultra-short-term-fund-direct-growth",
+    "status": "active"
+  },
+  {
+    "id": "invesco-india-elss-tax-saver-fund",
+    "name": "Invesco India ELSS Tax Saver Fund",
+    "aliases": ["Invesco ELSS", "Invesco India ELSS", "Invesco Tax Saver Fund"],
+    "sourceType": "groww",
+    "sourceUrl": "https://groww.in/mutual-funds/invesco-india-elss-tax-saver-fund-direct-growth",
+    "status": "active"
+  },
+  {
+    "id": "kotak-low-duration-fund",
+    "name": "Kotak Low Duration Fund",
+    "aliases": ["Kotak Low Duration", "Kotak Low Duration Direct Growth"],
+    "sourceType": "groww",
+    "sourceUrl": "https://groww.in/mutual-funds/kotak-low-duration-fund-direct-growth",
+    "status": "active"
+  },
+  {
+    "id": "mahindra-manulife-mid-cap-fund",
+    "name": "Mahindra Manulife Mid Cap Fund",
+    "aliases": [
+      "Mahindra Manulife Mid Cap",
+      "Mahindra Mid Cap Fund",
+      "Mahindra Manulife Mid Cap Direct Growth"
+    ],
+    "sourceType": "groww",
+    "sourceUrl": "https://groww.in/mutual-funds/mahindra-manulife-mid-cap-fund-direct-growth",
+    "status": "active"
+  },
+  {
+    "id": "mahindra-manulife-small-cap-fund",
+    "name": "Mahindra Manulife Small Cap Fund",
+    "aliases": [
+      "Mahindra Manulife Small Cap",
+      "Mahindra Small Cap Fund",
+      "Mahindra Manulife Small Cap Direct Growth"
+    ],
+    "sourceType": "groww",
+    "sourceUrl": "https://groww.in/mutual-funds/mahindra-manulife-small-cap-fund-direct-growth",
+    "status": "active"
+  },
+  {
+    "id": "mirae-asset-elss-tax-saver-fund",
+    "name": "Mirae Asset ELSS Tax Saver Fund",
+    "aliases": ["Mirae ELSS", "Mirae Asset ELSS", "Mirae Tax Saver Fund"],
+    "sourceType": "groww",
+    "sourceUrl": "https://groww.in/mutual-funds/mirae-asset-elss-tax-saver-fund-direct-growth",
+    "status": "active"
+  },
+  {
+    "id": "nj-flexi-cap-fund",
+    "name": "NJ Flexi Cap Fund",
+    "aliases": [
+      "NJ Flexi Cap",
+      "NJ Flexicap Fund",
+      "NJ Flexi Cap Direct Growth"
+    ],
+    "sourceType": "groww",
+    "sourceUrl": "https://groww.in/mutual-funds/nj-flexi-cap-fund-direct-growth",
+    "status": "active"
+  },
+  {
+    "id": "union-midcap-fund",
+    "name": "Union Midcap Fund",
+    "aliases": [
+      "Union Midcap",
+      "Union Mid Cap Fund",
+      "Union Midcap Direct Growth"
+    ],
+    "sourceType": "groww",
+    "sourceUrl": "https://groww.in/mutual-funds/union-midcap-fund-direct-growth",
+    "status": "active"
+  },
+  {
+    "id": "whiteoak-capital-multi-cap-fund",
+    "name": "WhiteOak Capital Multi Cap Fund",
+    "aliases": [
+      "WhiteOak Multi Cap",
+      "WhiteOak Capital Multi Cap",
+      "WhiteOak Capital Multicap Fund"
+    ],
+    "sourceType": "groww",
+    "sourceUrl": "https://groww.in/mutual-funds/whiteoak-capital-multi-cap-fund-direct-growth",
+    "status": "active"
+  }
+]

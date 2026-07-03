@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FundChat - Factual Mutual Fund Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --background: #f8f9fa;
+      --surface: #f8f9fa;
+      --surface-dim: #d9dadb;
+      --surface-bright: #f8f9fa;
+      --surface-container-lowest: #ffffff;
+      --surface-container-low: #f3f4f5;
+      --surface-container: #edeeef;
+      --surface-container-high: #e7e8e9;
+      --surface-variant: #e1e3e4;
+      --on-surface: #191c1d;
+      --on-surface-variant: #44474c;
+      --outline: #74777d;
+      --outline-variant: #c4c6cd;
+      --primary: #041627;
+      --on-primary: #ffffff;
+      --primary-fixed: #d2e4fb;
+      --on-primary-fixed-variant: #38485a;
+      --secondary-fixed: #dbe3f1;
+      --secondary-fixed-dim: #bfc7d4;
+      --on-secondary-fixed: #141c26;
+      --on-secondary-fixed-variant: #3f4752;
+      --tertiary-container: #002e3c;
+      --error: #ba1a1a;
+      --error-container: #ffdad6;
+      --max-chat: 800px;
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      background: var(--background);
+      color: var(--on-surface);
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .material-symbols-outlined {
+      font-family: "Material Symbols Outlined";
+      font-weight: normal;
+      font-style: normal;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: "liga";
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-rows: 72px minmax(0, 1fr) 40px;
+      height: 100vh;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: var(--surface);
+      border-bottom: 1px solid rgba(196, 198, 205, 0.25);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      color: var(--primary);
+    }
+
+    .brand-name {
+      margin: 0;
+      color: var(--primary);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 36px;
+      letter-spacing: 0;
+    }
+
+    .brand-subtitle {
+      margin-left: 20px;
+      color: var(--on-surface-variant);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
+      white-space: nowrap;
+    }
+
+    .icon-button {
+      display: inline-grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--on-surface-variant);
+      transition: background 160ms ease, color 160ms ease;
+    }
+
+    .icon-button:hover,
+    .icon-button:focus-visible {
+      background: var(--surface-variant);
+      color: var(--primary);
+      outline: none;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      min-height: 0;
+    }
+
+    .sidebar {
+      overflow: hidden;
+      background: var(--surface-container);
+      border-right: 1px solid rgba(196, 198, 205, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding: 32px 24px 24px;
+    }
+
+    .sidebar h2 {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 28px;
+      letter-spacing: 0;
+    }
+
+    .sidebar p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+    }
+
+    .fund-list,
+    .recent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+      overflow: auto;
+      padding-right: 2px;
+    }
+
+    .section-label {
+      margin: 4px 0 0;
+      color: var(--on-surface);
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 28px;
+    }
+
+    .fund-button,
+    .recent-item {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: transparent;
+      color: var(--on-surface-variant);
+      text-align: left;
+      font-size: 13px;
+      line-height: 18px;
+      transition: background 160ms ease, border 160ms ease, color 160ms ease;
+    }
+
+    .fund-button:hover,
+    .fund-button:focus-visible {
+      background: var(--surface-container-lowest);
+      color: var(--primary);
+      outline: none;
+    }
+
+    .fund-button.is-active {
+      background: var(--surface-container-lowest);
+      border-color: var(--outline-variant);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .recent-item {
+      cursor: default;
+      color: rgba(68, 71, 76, 0.76);
+      word-break: break-word;
+    }
+
+    .chat-pane {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      min-height: 0;
+      flex-direction: column;
+      background: var(--surface-bright);
+    }
+
+    .mobile-select {
+      display: none;
+      padding: 14px 16px 0;
+    }
+
+    .mobile-select select {
+      width: 100%;
+      border: 1px solid var(--outline-variant);
+      border-radius: 8px;
+      background: var(--surface-container-lowest);
+      color: var(--on-surface);
+      padding: 10px 12px;
+    }
+
+    .messages {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      width: 100%;
+      max-width: var(--max-chat);
+      margin: 0 auto;
+      padding: 48px 24px 190px;
+      scroll-behavior: smooth;
+    }
+
+    .date-pill {
+      align-self: center;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: var(--surface-container);
+      color: var(--outline);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 16px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .message-row {
+      display: flex;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .message-row.user {
+      justify-content: flex-end;
+    }
+
+    .message-row.assistant {
+      justify-content: flex-start;
+    }
+
+    .bot-avatar {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: var(--primary-fixed);
+      color: var(--on-primary-fixed-variant);
+    }
+
+    .bot-avatar .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    .bubble {
+      width: fit-content;
+      max-width: min(86%, 640px);
+      border-radius: 16px;
+      padding: 18px 22px;
+      box-shadow: 0 2px 8px rgba(4, 22, 39, 0.06);
+    }
+
+    .user .bubble {
+      border-top-right-radius: 4px;
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .assistant .bubble {
+      border: 1px solid rgba(196, 198, 205, 0.38);
+      border-top-left-radius: 4px;
+      background: var(--secondary-fixed);
+      color: var(--on-secondary-fixed);
+    }
+
+    .bubble p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 26px;
+    }
+
+    .bubble p + p {
+      margin-top: 12px;
+    }
+
+    .status-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      border-radius: 999px;
+      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.58);
+      color: var(--on-secondary-fixed-variant);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .status-label.refusal,
+    .status-label.unsupported {
+      background: var(--error-container);
+      color: #93000a;
+    }
+
+    .source-card,
+    .option-card {
+      position: relative;
+      margin-top: 16px;
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+      border-radius: 8px;
+      background: var(--surface-container-lowest);
+    }
+
+    .source-card::before,
+    .option-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--tertiary-container);
+    }
+
+    .source-card-inner,
+    .option-card-inner {
+      padding: 16px;
+    }
+
+    .source-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid rgba(196, 198, 205, 0.28);
+      padding: 9px 0;
+    }
+
+    .source-row:first-child {
+      padding-top: 0;
+    }
+
+    .source-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .source-row span:first-child {
+      color: var(--on-surface-variant);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 16px;
+    }
+
+    .source-row span:last-child,
+    .source-row a {
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .option-buttons,
+    .quick-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .option-buttons {
+      margin-top: 14px;
+    }
+
+    .quick-prompts {
+      max-width: 620px;
+      margin-left: 48px;
+    }
+
+    .chip {
+      min-height: 44px;
+      border: 1px solid var(--outline-variant);
+      border-radius: 999px;
+      background: var(--surface-container-lowest);
+      color: var(--primary);
+      padding: 9px 18px;
+      box-shadow: 0 2px 8px rgba(4, 22, 39, 0.05);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+      transition: background 160ms ease, border 160ms ease, transform 160ms ease;
+    }
+
+    .chip:hover,
+    .chip:focus-visible {
+      border-color: var(--secondary-fixed-dim);
+      background: var(--secondary-fixed);
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    .input-shell {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 30;
+      padding: 34px 24px 16px;
+      background: linear-gradient(to top, var(--surface-bright) 72%, rgba(248, 249, 250, 0));
+    }
+
+    .composer {
+      position: relative;
+      width: 100%;
+      max-width: var(--max-chat);
+      margin: 0 auto;
+    }
+
+    .composer .search-icon {
+      position: absolute;
+      top: 50%;
+      left: 20px;
+      color: var(--outline);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .composer input {
+      width: 100%;
+      min-height: 64px;
+      border: 1px solid var(--outline-variant);
+      border-radius: 999px;
+      background: var(--surface-container-lowest);
+      color: var(--on-surface);
+      padding: 16px 72px 16px 58px;
+      box-shadow: 0 8px 26px rgba(4, 22, 39, 0.07);
+      font-size: 16px;
+      line-height: 24px;
+      outline: none;
+      transition: border 160ms ease, box-shadow 160ms ease;
+    }
+
+    .composer input:focus {
+      border: 2px solid var(--primary);
+      box-shadow: 0 10px 30px rgba(4, 22, 39, 0.1);
+    }
+
+    .send-button {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--on-primary);
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .send-button:hover,
+    .send-button:focus-visible {
+      background: var(--tertiary-container);
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    .send-button:disabled,
+    .composer input:disabled {
+      cursor: wait;
+      opacity: 0.68;
+    }
+
+    .disclaimer {
+      max-width: var(--max-chat);
+      margin: 12px auto 0;
+      color: rgba(68, 71, 76, 0.72);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 16px;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 24px;
+      background: var(--surface-dim);
+      color: var(--on-surface-variant);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 16px;
+    }
+
+    .empty-state {
+      color: rgba(68, 71, 76, 0.72);
+      font-size: 13px;
+      line-height: 20px;
+    }
+
+    .typing {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+      height: 24px;
+    }
+
+    .typing span {
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--on-secondary-fixed-variant);
+      animation: pulse 1s infinite ease-in-out;
+    }
+
+    .typing span:nth-child(2) {
+      animation-delay: 120ms;
+    }
+
+    .typing span:nth-child(3) {
+      animation-delay: 240ms;
+    }
+
+    @keyframes pulse {
+      0%, 80%, 100% {
+        opacity: 0.35;
+        transform: translateY(0);
+      }
+      40% {
+        opacity: 1;
+        transform: translateY(-3px);
+      }
+    }
+
+    @media (max-width: 860px) {
+      body {
+        overflow: hidden;
+      }
+
+      .app-shell {
+        grid-template-rows: 64px minmax(0, 1fr) 36px;
+      }
+
+      .topbar {
+        padding: 0 16px;
+      }
+
+      .brand-name {
+        font-size: 24px;
+        line-height: 32px;
+      }
+
+      .brand-subtitle {
+        display: none;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .mobile-select {
+        display: block;
+      }
+
+      .messages {
+        gap: 24px;
+        padding: 28px 16px 178px;
+      }
+
+      .message-row {
+        gap: 10px;
+      }
+
+      .bot-avatar {
+        display: none;
+      }
+
+      .bubble {
+        max-width: 92%;
+        padding: 16px 18px;
+      }
+
+      .quick-prompts {
+        margin-left: 0;
+      }
+
+      .source-row {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .source-row span:last-child,
+      .source-row a {
+        text-align: left;
+      }
+
+      .input-shell {
+        padding: 28px 16px 12px;
+      }
+
+      .composer input {
+        min-height: 58px;
+        padding-right: 64px;
+      }
+
+      .send-button {
+        top: 8px;
+        right: 8px;
+        width: 42px;
+        height: 42px;
+      }
+
+      .footer {
+        justify-content: center;
+      }
+
+      .footer span:last-child {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="material-symbols-outlined brand-mark" aria-hidden="true">analytics</span>
+        <h1 class="brand-name">FundChat</h1>
+        <span class="brand-subtitle">Factual Mutual Fund Assistant</span>
+      </div>
+      <button class="icon-button" type="button" title="Informational assistant">
+        <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+      </button>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Tracked funds">
+        <div>
+          <h2>Tracked Funds</h2>
+          <p>Your monitored portfolio</p>
+        </div>
+        <div class="fund-list" id="fundList">
+          <span class="empty-state">Loading tracked funds...</span>
+        </div>
+        <div>
+          <div class="section-label">Recent Searches</div>
+          <div class="recent-list" id="recentList">
+            <span class="empty-state">No searches yet</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="chat-pane">
+        <div class="mobile-select">
+          <select id="mobileFundSelect" aria-label="Select tracked fund">
+            <option value="">Loading tracked funds...</option>
+          </select>
+        </div>
+
+        <section class="messages" id="messages" aria-live="polite">
+          <span class="date-pill">Today</span>
+        </section>
+
+        <div class="input-shell">
+          <form class="composer" id="chatForm">
+            <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+            <input
+              id="chatInput"
+              autocomplete="off"
+              maxlength="2000"
+              placeholder="Ask about fund performance, fees, or holdings..."
+              type="text"
+            >
+            <button class="send-button" id="sendButton" type="submit" title="Send question">
+              <span class="material-symbols-outlined" aria-hidden="true">send</span>
+            </button>
+          </form>
+          <p class="disclaimer">
+            Provides factual information only. Not investment advice, recommendations, or return predictions.
+          </p>
+        </div>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <span>&copy; Factual Mutual Fund Assistant</span>
+      <span>Disclaimer: Not investment advice</span>
+    </footer>
+  </div>
+
+  <script>
+    const state = {
+      funds: [],
+      selectedFundId: "",
+      messages: [],
+      recent: [],
+      busy: false
+    };
+
+    const elements = {
+      fundList: document.querySelector("#fundList"),
+      mobileFundSelect: document.querySelector("#mobileFundSelect"),
+      messages: document.querySelector("#messages"),
+      recentList: document.querySelector("#recentList"),
+      form: document.querySelector("#chatForm"),
+      input: document.querySelector("#chatInput"),
+      sendButton: document.querySelector("#sendButton")
+    };
+
+    const quickPrompts = [
+      { label: "What is the risk level?", build: fund => `What is the risk level for ${fund.name}?` },
+      { label: "Who manages this fund?", build: fund => `Who is the fund manager of ${fund.name}?` },
+      { label: "What are the top holdings?", build: fund => `What are the top holdings of ${fund.name}?` },
+      { label: "What is the NAV?", build: fund => `What is the NAV of ${fund.name}?` }
+    ];
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function selectedFund() {
+      return state.funds.find(fund => fund.id === state.selectedFundId) || state.funds[0] || null;
+    }
+
+    function setBusy(isBusy) {
+      state.busy = isBusy;
+      elements.input.disabled = isBusy;
+      elements.sendButton.disabled = isBusy;
+      elements.input.placeholder = isBusy ? "Checking trusted sources..." : "Ask about fund performance, fees, or holdings...";
+    }
+
+    function addMessage(message) {
+      state.messages.push({
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+        ...message
+      });
+      renderMessages();
+    }
+
+    function addRecent(prompt) {
+      state.recent = [prompt, ...state.recent.filter(item => item !== prompt)].slice(0, 5);
+      renderRecent();
+    }
+
+    function responseLabel(type) {
+      const labels = {
+        answer: "Source grounded",
+        refusal: "Safety refusal",
+        clarification: "Clarification",
+        unsupported: "Unsupported fund",
+        unavailable: "Unavailable"
+      };
+      return labels[type] || "Response";
+    }
+
+    function renderMessages() {
+      const staticDate = '<span class="date-pill">Today</span>';
+      const html = state.messages.map(message => {
+        if (message.role === "user") {
+          return `
+            <div class="message-row user">
+              <div class="bubble"><p>${escapeHtml(message.text)}</p></div>
+            </div>
+          `;
+        }
+
+        if (message.loading) {
+          return `
+            <div class="message-row assistant">
+              <div class="bot-avatar"><span class="material-symbols-outlined" aria-hidden="true">smart_toy</span></div>
+              <div class="bubble">
+                <span class="typing" aria-label="Loading response"><span></span><span></span><span></span></span>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="message-row assistant">
+            <div class="bot-avatar"><span class="material-symbols-outlined" aria-hidden="true">smart_toy</span></div>
+            <div class="bubble">
+              <span class="status-label ${escapeHtml(message.type)}">${escapeHtml(responseLabel(message.type))}</span>
+              ${renderAnswerText(message.answer)}
+              ${renderOptions(message.options || [])}
+              ${renderSources(message.sources || [], message)}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      elements.messages.innerHTML = staticDate + html + renderQuickPrompts();
+      elements.messages.scrollTop = elements.messages.scrollHeight;
+    }
+
+    function renderAnswerText(answer) {
+      return String(answer || "")
+        .split(/\n{2,}/)
+        .filter(Boolean)
+        .map(paragraph => `<p>${escapeHtml(paragraph)}</p>`)
+        .join("");
+    }
+
+    function renderSources(sources, message) {
+      if (!sources.length && !message.fundName) {
+        return "";
+      }
+
+      const source = sources[0] || {};
+      const rows = [
+        ["Fund Name", message.fundName || source.fundName],
+        ["Source", source.url ? `<a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">Groww source</a>` : "No source returned"],
+        ["Fetched", source.fetchedAt]
+      ].filter(([, value]) => value);
+
+      if (!rows.length) {
+        return "";
+      }
+
+      return `
+        <div class="source-card">
+          <div class="source-card-inner">
+            ${rows.map(([label, value]) => `
+              <div class="source-row">
+                <span>${escapeHtml(label)}</span>
+                <span>${String(value).startsWith("<a ") ? value : escapeHtml(value)}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOptions(options) {
+      if (!options.length) {
+        return "";
+      }
+
+      return `
+        <div class="option-card">
+          <div class="option-card-inner">
+            <div class="option-buttons">
+              ${options.map(option => `
+                <button class="chip" type="button" data-select-fund="${escapeHtml(option.id)}">
+                  ${escapeHtml(option.name)}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuickPrompts() {
+      const fund = selectedFund();
+      if (!fund || state.busy) {
+        return "";
+      }
+      return `
+        <div class="quick-prompts">
+          ${quickPrompts.map(prompt => `
+            <button class="chip" type="button" data-prompt="${escapeHtml(prompt.build(fund))}">
+              ${escapeHtml(prompt.label)}
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderFunds() {
+      if (!state.funds.length) {
+        elements.fundList.innerHTML = '<span class="empty-state">No tracked funds available</span>';
+        elements.mobileFundSelect.innerHTML = '<option value="">No tracked funds available</option>';
+        return;
+      }
+
+      elements.fundList.innerHTML = state.funds.map(fund => `
+        <button class="fund-button ${fund.id === state.selectedFundId ? "is-active" : ""}" type="button" data-fund-id="${escapeHtml(fund.id)}">
+          ${escapeHtml(fund.name)}
+        </button>
+      `).join("");
+
+      elements.mobileFundSelect.innerHTML = state.funds.map(fund => `
+        <option value="${escapeHtml(fund.id)}" ${fund.id === state.selectedFundId ? "selected" : ""}>
+          ${escapeHtml(fund.name)}
+        </option>
+      `).join("");
+    }
+
+    function renderRecent() {
+      if (!state.recent.length) {
+        elements.recentList.innerHTML = '<span class="empty-state">No searches yet</span>';
+        return;
+      }
+      elements.recentList.innerHTML = state.recent
+        .map(item => `<div class="recent-item">${escapeHtml(item)}</div>`)
+        .join("");
+    }
+
+    async function loadFunds() {
+      try {
+        const response = await fetch("/funds");
+        if (!response.ok) {
+          throw new Error(`Funds request failed with HTTP ${response.status}`);
+        }
+        const payload = await response.json();
+        state.funds = payload.funds || [];
+        state.selectedFundId = state.funds[0]?.id || "";
+        renderFunds();
+        addMessage({
+          role: "assistant",
+          type: "answer",
+          answer: "Choose a tracked fund, then ask factual questions about fees, risk level, fund manager, holdings, benchmark, NAV, exit load, or lock-in rules.",
+          sources: []
+        });
+      } catch (error) {
+        addMessage({
+          role: "assistant",
+          type: "unavailable",
+          answer: "I could not load the tracked fund registry. Please check that the backend can read the metadata database.",
+          sources: []
+        });
+      }
+    }
+
+    async function submitPrompt(prompt) {
+      const normalized = String(prompt || "").trim();
+      if (!normalized || state.busy) {
+        return;
+      }
+
+      addMessage({ role: "user", text: normalized });
+      addRecent(normalized);
+      elements.input.value = "";
+      setBusy(true);
+
+      const loadingId = "loading";
+      state.messages.push({ id: loadingId, role: "assistant", loading: true });
+      renderMessages();
+
+      try {
+        const payload = { message: normalized };
+        if (state.selectedFundId) {
+          payload.selectedFundId = state.selectedFundId;
+        }
+
+        const response = await fetch("/chat", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          const errorPayload = await response.json().catch(() => ({}));
+          throw new Error(errorPayload.detail || `Chat request failed with HTTP ${response.status}`);
+        }
+
+        const answer = await response.json();
+        replaceLoading({
+          role: "assistant",
+          type: answer.type,
+          answer: answer.answer,
+          sources: answer.sources || [],
+          options: answer.options || [],
+          fundName: answer.fundName,
+          fundId: answer.fundId
+        });
+      } catch (error) {
+        replaceLoading({
+          role: "assistant",
+          type: "unavailable",
+          answer: "I could not complete that request right now. If this is a factual fund question, make sure Chroma and Groq are configured for live answers.",
+          sources: []
+        });
+      } finally {
+        setBusy(false);
+        renderFunds();
+        elements.input.focus();
+      }
+    }
+
+    function replaceLoading(message) {
+      const index = state.messages.findIndex(item => item.loading);
+      if (index >= 0) {
+        state.messages.splice(index, 1, {
+          id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+          ...message
+        });
+      } else {
+        state.messages.push(message);
+      }
+      renderMessages();
+    }
+
+    elements.form.addEventListener("submit", event => {
+      event.preventDefault();
+      submitPrompt(elements.input.value);
+    });
+
+    elements.messages.addEventListener("click", event => {
+      const promptButton = event.target.closest("[data-prompt]");
+      if (promptButton) {
+        submitPrompt(promptButton.dataset.prompt);
+        return;
+      }
+
+      const selectButton = event.target.closest("[data-select-fund]");
+      if (selectButton) {
+        state.selectedFundId = selectButton.dataset.selectFund;
+        renderFunds();
+        renderMessages();
+      }
+    });
+
+    elements.fundList.addEventListener("click", event => {
+      const button = event.target.closest("[data-fund-id]");
+      if (!button) {
+        return;
+      }
+      state.selectedFundId = button.dataset.fundId;
+      renderFunds();
+      renderMessages();
+    });
+
+    elements.mobileFundSelect.addEventListener("change", event => {
+      state.selectedFundId = event.target.value;
+      renderFunds();
+      renderMessages();
+    });
+
+    loadFunds();
+  </script>
+</body>
+</html>
