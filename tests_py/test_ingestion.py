@@ -39,7 +39,7 @@ def test_fetcher_returns_failed_result_instead_of_throwing_on_http_failures():
 
 
 def test_groww_parser_returns_normalized_parsed_document_for_fixture(root_dir, dsp_fund):
-    html = (root_dir / "tests" / "fixtures" / "groww-dsp-multicap.html").read_text(
+    html = (root_dir / "tests_py" / "fixtures" / "groww-dsp-multicap.html").read_text(
         "utf8"
     )
 
@@ -55,7 +55,7 @@ def test_groww_parser_returns_normalized_parsed_document_for_fixture(root_dir, d
 
 
 def test_groww_parser_uses_none_for_unavailable_fields(root_dir, dsp_fund):
-    html = (root_dir / "tests" / "fixtures" / "groww-missing-fields.html").read_text(
+    html = (root_dir / "tests_py" / "fixtures" / "groww-missing-fields.html").read_text(
         "utf8"
     )
 
@@ -76,7 +76,7 @@ def test_local_ingestion_command_flow_writes_parsed_output_for_successful_fetche
         seed_path=str(root_dir / "config" / "funds.seed.json"),
         database_path=str(metadata_path),
     )
-    html = (root_dir / "tests" / "fixtures" / "groww-dsp-multicap.html").read_text(
+    html = (root_dir / "tests_py" / "fixtures" / "groww-dsp-multicap.html").read_text(
         "utf8"
     )
 
@@ -91,4 +91,3 @@ def test_local_ingestion_command_flow_writes_parsed_output_for_successful_fetche
     output_path = Path(results[0]["outputPath"])
     parsed = json.loads(output_path.read_text("utf8"))
     assert parsed["fundId"] == "dsp-multicap-fund"
-

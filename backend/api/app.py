@@ -5,18 +5,15 @@ from typing import Optional
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 
 from backend.api.models import ChatRequest, ChatResponse, FundsResponse, HealthResponse
 from backend.config import load_settings
 from backend.rag.chat import handle_chat
 from backend.storage.metadata_store import MetadataStore
 
-UI_HTML_PATH = (
-    Path(__file__).resolve().parents[2]
-    / "docs"
-    / "stitch_fund_facts_assistant"
-    / "code.html"
-)
+FRONTEND_STATIC_PATH = Path(__file__).resolve().parents[2] / "frontend" / "static"
+UI_HTML_PATH = FRONTEND_STATIC_PATH / "index.html"
 
 
 def create_app(
@@ -32,6 +29,11 @@ def create_app(
         description="API-first Python backend for source-grounded mutual fund facts.",
     )
     active_metadata_path = metadata_path or settings.sqlite_metadata_path
+    app.mount(
+        "/assets",
+        StaticFiles(directory=FRONTEND_STATIC_PATH),
+        name="frontend-assets",
+    )
 
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)
     def ui() -> HTMLResponse:

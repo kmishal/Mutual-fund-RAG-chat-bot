@@ -6,15 +6,14 @@ factual questions about a fixed set of tracked mutual funds.
 ## Current Direction
 
 - Python FastAPI backend
-- UI framework deferred
+- Static UI served by FastAPI
 - Groq as the LLM provider
 - BGE embeddings through Python
 - Chroma DB for vector retrieval
 - Read-only SQLite metadata registry
 - Fixed Groww source allowlist for all tracked funds
+- Static frontend served by FastAPI from `frontend/static/`
 - Documentation-first implementation plan
-
-The existing Next.js shell is legacy scaffolding and is not the required UI.
 
 ## Local Setup
 
@@ -40,6 +39,12 @@ The Python-hosted UI is served at:
 http://localhost:8000/
 ```
 
+The UI source lives in:
+
+```text
+frontend/static/
+```
+
 Useful endpoints:
 
 ```text
@@ -58,18 +63,6 @@ python3 scripts/index_documents.py
 python3 scripts/test_retrieval.py "What is the NAV?"
 python3 scripts/eval_chat.py --suite safety
 python3 -m pytest
-```
-
-The package also keeps npm aliases for convenience:
-
-```bash
-npm run api:dev
-npm run chroma:run
-npm run metadata:build
-npm run ingest:sources
-npm run index:documents
-npm run eval:chat
-npm test
 ```
 
 ## Environment
@@ -116,8 +109,8 @@ CHROMA_DATABASE=default_database
 CHROMA_PERSIST_PATH=./data/chroma
 ```
 
-After migrating from the old Node embedding runtime, rebuild Chroma with
-Python-generated embeddings before relying on retrieval quality.
+Rebuild Chroma with the configured Python embedding runtime before relying on
+retrieval quality.
 
 ## Chat Evaluations
 

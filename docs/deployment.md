@@ -3,7 +3,7 @@
 ## Target
 
 Deploy the FastAPI backend on Railway or an equivalent Python-capable host. The
-UI framework remains deferred; any future UI should call the JSON API.
+static UI is served by FastAPI and calls the JSON API.
 
 ## Pre-Deployment
 

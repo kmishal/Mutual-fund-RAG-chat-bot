@@ -20,14 +20,14 @@ personalized recommendation engine.
 - Avoid collecting sensitive financial information.
 - Make source data refreshable as public pages change.
 - Keep each response auditable through source references.
-- Keep the UI framework flexible until a later decision.
+- Keep frontend assets decoupled from backend/RAG code.
 
 ## Confirmed Technology Choices
 
 - Backend framework: Python FastAPI.
 - Backend language: Python.
-- Product surface for now: API-first, with OpenAPI docs and tests.
-- UI framework: deferred.
+- Product surface for now: API-first, with a thin static UI.
+- UI source: `frontend/static/`.
 - LLM provider: Groq.
 - Embedding model family: BGE, default `BAAI/bge-base-en-v1.5`.
 - Embedding runtime: Python `sentence-transformers` or compatible BGE runtime.
@@ -39,7 +39,7 @@ personalized recommendation engine.
 
 ```mermaid
 flowchart TD
-    Client[API Client or Future UI] --> API[FastAPI Backend]
+    Client[API Client or Static UI] --> API[FastAPI Backend]
     API --> SafetyIn[Input Safety Classifier]
     SafetyIn -->|Unsafe or disallowed| Refusal[Safe Refusal Response]
     SafetyIn -->|Allowed factual query| FundResolver[Fund Resolver]
@@ -67,8 +67,8 @@ flowchart TD
 
 ### API Backend
 
-FastAPI is the backend entrypoint. It exposes stable JSON contracts that any
-future UI can consume.
+FastAPI is the backend entrypoint. It exposes stable JSON contracts that the
+static UI and any other client can consume.
 
 Initial endpoints:
 
@@ -290,17 +290,16 @@ Required behavior:
 
 ### UI Boundary
 
-The initial UI is a simple static chat client hosted by the Python FastAPI
-backend.
+The UI is a simple static chat client hosted by the Python FastAPI backend.
 
 Current implications:
 
 - FastAPI serves the UI at `/`.
+- FastAPI serves `frontend/static/index.html` for the root page.
+- FastAPI serves CSS and browser assets from `/assets/`.
 - The UI consumes `GET /funds` and `POST /chat`.
-- Existing Next.js files remain legacy scaffolding and are not part of the
-  target backend architecture.
-- A future UI may still be rebuilt in Next.js, a mobile client, or any other
-  client that consumes the JSON API and preserves the safety constraints.
+- Any replacement client must consume the JSON API and preserve the safety
+  constraints.
 
 ## Environment Variables
 

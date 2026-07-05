@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FundChat - Factual Mutual Fund Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="material-symbols-outlined brand-mark" aria-hidden="true">analytics</span>
+        <h1 class="brand-name">FundChat</h1>
+        <span class="brand-subtitle">Factual Mutual Fund Assistant</span>
+      </div>
+      <button class="icon-button" type="button" title="Informational assistant">
+        <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+      </button>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Supported tracked funds">
+        <div>
+          <h2>Supported Funds</h2>
+          <p>Answers are limited to these tracked funds.</p>
+        </div>
+        <div class="fund-list" id="fundList">
+          <span class="empty-state">Loading tracked funds...</span>
+        </div>
+        <div>
+          <div class="section-label">Recent Searches</div>
+          <div class="recent-list" id="recentList">
+            <span class="empty-state">No searches yet</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="chat-pane">
+        <section class="messages" id="messages" aria-live="polite">
+          <span class="date-pill">Today</span>
+        </section>
+
+        <div class="input-shell">
+          <form class="composer" id="chatForm">
+            <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+            <input
+              id="chatInput"
+              autocomplete="off"
+              maxlength="2000"
+              placeholder="Ask about NAV, fees, holdings, benchmark, or risk..."
+              type="text"
+            >
+            <button class="send-button" id="sendButton" type="submit" title="Send question">
+              <span class="material-symbols-outlined" aria-hidden="true">send</span>
+            </button>
+          </form>
+          <p class="disclaimer">
+            Answers factual questions only for supported tracked funds. Not investment advice, recommendations, or return predictions.
+          </p>
+        </div>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <span>&copy; Factual Mutual Fund Assistant</span>
+      <span>Disclaimer: Not investment advice</span>
+    </footer>
+  </div>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

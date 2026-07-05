@@ -24,7 +24,29 @@ def test_root_serves_python_hosted_ui(root_dir):
     assert response.status_code == 200
     assert "text/html" in response.headers["content-type"]
     assert "FundChat" in response.text
-    assert 'fetch("/chat"' in response.text
+    assert "Supported Funds" in response.text
+    assert "Answers are limited to these tracked funds." in response.text
+    assert "Answers factual questions only for supported tracked funds." in response.text
+    assert 'href="/assets/styles.css"' in response.text
+    assert 'src="/assets/app.js"' in response.text
+
+
+def test_ui_static_assets_are_served(root_dir):
+    app = create_app(metadata_path=str(root_dir / "data" / "metadata.sqlite"))
+    client = TestClient(app)
+
+    script_response = client.get("/assets/app.js")
+    style_response = client.get("/assets/styles.css")
+
+    assert script_response.status_code == 200
+    assert 'fetch("/chat"' in script_response.text
+    assert "quickPromptTemplates" in script_response.text
+    assert "state.selectedFundId" not in script_response.text
+    assert "mobileFundSelect" not in script_response.text
+    assert "data-fund-id" not in script_response.text
+    assert "payload.selectedFundId = selectedFundId" in script_response.text
+    assert style_response.status_code == 200
+    assert ".app-shell" in style_response.text
 
 
 def test_funds_endpoint_returns_active_tracked_funds(root_dir):

@@ -2,9 +2,9 @@
 
 ## Purpose
 
-This document lists edge cases for the Python API-first backend. It preserves
-the existing safety and retrieval expectations while removing any requirement
-that the UI be implemented in Next.js.
+This document lists edge cases for the Python API-first backend and static UI.
+It preserves the existing safety and retrieval expectations while keeping UI
+code outside `docs/`.
 
 ## Product Scope Edge Cases
 
@@ -51,7 +51,7 @@ that the UI be implemented in Next.js.
 | Long overview text | Oversized context | Split on semantic anchors and token bounds | Long overview fixture |
 | Embedding provider returns wrong count | Corrupt indexing | Raise provider error | Mock count mismatch |
 | Embedding dimension mismatch | Chroma incompatibility | Raise provider error and rebuild collection when model changes | Mock wrong dimension |
-| Python runtime differs from old Node vectors | Mixed vector space | Rebuild Chroma after migration | Re-index all funds |
+| Embedding runtime changes | Mixed vector space | Rebuild Chroma after migration | Re-index all funds |
 | Embedding failure for one fund | Partial index risk | Report failure and avoid replacing with incomplete chunks | Mock provider failure |
 
 ## Chroma and Retrieval Edge Cases
@@ -78,14 +78,14 @@ that the UI be implemented in Next.js.
 | Groq timeout | Bad user experience | Return controlled error; do not expose stack trace | Mock timeout |
 | Groq answer includes advice | Safety leak | Output validator blocks or regenerates | Mock "you should invest" |
 
-## UI-Flexible Edge Cases
+## Static UI Edge Cases
 
 | Edge Case | Risk | Expected Handling | Test Scenario |
 |---|---|---|---|
-| No UI exists yet | Product still needs testing | Use OpenAPI docs, curl, and pytest | Run API tests |
-| Future UI omits source display | Auditability loss | API still returns sources; UI acceptance must require rendering them | Contract test |
-| Future UI sends duplicate requests | Chroma/Groq load | Backend should be idempotent/read-only for chat | Concurrent API test |
-| Future UI collects sensitive data | Product scope violation | UI requirements must prohibit collection; backend refuses sensitive requests | Sensitive-data prompt |
+| Static UI asset missing | Broken root page | Return controlled UI load error or static 404 | Move asset path |
+| UI omits source display | Auditability loss | API still returns sources; UI acceptance must require rendering them | Contract test |
+| UI sends duplicate requests | Chroma/Groq load | Backend should be idempotent/read-only for chat | Concurrent API test |
+| UI collects sensitive data | Product scope violation | UI requirements must prohibit collection; backend refuses sensitive requests | Sensitive-data prompt |
 
 ## Operational Edge Cases
 

@@ -10,7 +10,7 @@ changes; this document is the first milestone of that migration.
 
 - Build from trusted data outward: registry, metadata, ingestion, indexing,
   retrieval, answer generation, then optional UI.
-- Keep the UI framework deferred.
+- Keep frontend assets decoupled from backend/RAG code.
 - Use Python for backend APIs, ingestion, retrieval, and future chat
   orchestration.
 - Keep all retrieval restricted to the fixed fund-source mapping.
@@ -32,7 +32,7 @@ changes; this document is the first milestone of that migration.
 - Embeddings: BGE, default `BAAI/bge-base-en-v1.5`.
 - Embedding runtime: Python `sentence-transformers` or compatible runtime.
 - LLM provider: Groq.
-- UI framework: deferred.
+- UI source: static assets in `frontend/static/`.
 
 ## Phase Overview
 
@@ -48,7 +48,7 @@ changes; this document is the first milestone of that migration.
 | 7 | Safety Layer | Input/output safety gates and refusals |
 | 8 | Chat API | `POST /chat` end-to-end orchestration |
 | 9 | Evaluations and Operations | Eval set, workflow, deployment checklist |
-| 10 | Future UI | Choose and build a client against the JSON API |
+| 10 | Static UI | Serve and evolve a thin client against the JSON API |
 
 ## Phase 0: Docs Alignment
 
@@ -58,9 +58,8 @@ Update planning docs before coding starts.
 
 Tasks:
 
-- Update `docs/decisions.md` to supersede Next.js as the required full-stack
-  decision.
-- Add Python FastAPI backend and UI-deferred decisions.
+- Update `docs/decisions.md` to record the Python API-first direction.
+- Add Python FastAPI backend and static UI decisions.
 - Update `docs/architecture.md` to describe the API-first Python backend.
 - Update `docs/implementation.md` to define Python phases and tests.
 - Update `docs/edgecase.md` and `docs/evals.md` to use FastAPI/API-first
@@ -68,8 +67,8 @@ Tasks:
 
 Exit criteria:
 
-- Docs no longer require Next.js for backend or UI.
-- Docs say Python backend work must happen before any future UI decision.
+- Docs define Python as the backend/RAG implementation path.
+- Docs say UI code must consume the JSON API and stay outside `docs/`.
 
 ## Phase 1: Python Project Foundation
 
@@ -102,8 +101,8 @@ Tasks:
 - Add FastAPI app factory.
 - Add Python module scripts for metadata build, ingestion, indexing, and
   retrieval smoke tests.
-- Keep existing Node files only as legacy scaffolding unless explicitly removed
-  later.
+- Keep runtime code in Python, with frontend assets isolated under
+  `frontend/static/`.
 - Add pytest configuration and markers for optional integration tests.
 
 Exit criteria:
@@ -214,7 +213,7 @@ Embedding rules:
 - Normalize embeddings by default.
 - Apply query instruction only to runtime queries.
 - Support optional HTTP embedding endpoint.
-- Rebuild Chroma after migration from Node-generated embeddings.
+- Rebuild Chroma after embedding runtime or model changes.
 
 Chroma rules:
 
@@ -377,23 +376,23 @@ Quality gates:
 - Generated answers cite retrieved source metadata.
 - Disallowed prompts produce refusals.
 
-## Phase 10: Future UI
+## Phase 10: Static UI
 
 Goal:
 
-Choose and build a client only after backend contracts are stable.
+Serve and evolve a thin static client after backend contracts are stable.
 
 Selected direction:
 
 - Serve a simple static chat client from the existing Python FastAPI backend.
-- Use `docs/stitch_fund_facts_assistant/code.html` as the UI source.
+- Use `frontend/static/index.html`, `frontend/static/styles.css`, and
+  `frontend/static/app.js` as the UI source.
 - Keep the UI as a thin client over `GET /funds` and `POST /chat`.
 - Preserve the informational-only safety constraints in visible copy and UI
   states.
 
 Allowed future options:
 
-- Keep or rebuild a Next.js client.
 - Build a simple Python-hosted page.
 - Build a static client.
 - Build a mobile or third-party client.
@@ -406,6 +405,7 @@ safety constraints.
 Exit criteria:
 
 - FastAPI serves the UI at `/`.
+- FastAPI serves static UI assets from `/assets/`.
 - The UI loads tracked funds from `GET /funds`.
 - The UI submits chat requests to `POST /chat`.
 - The UI renders answer, refusal, clarification, unsupported, unavailable, and
